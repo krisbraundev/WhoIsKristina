@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hi, I'm Kristina</title>
+  <meta name="claude:search" content="A casual one-page about me website in pink, periwinkle blue and purple. Visitors tap words in a big friendly sentence to read a fact about the owner, and a soft glow of colour follows the pointer. Below it are a photo, a short introduction and contact details.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main>
+    <!-- PART 1: HELLO -->
+    <section class="hello" id="hello">
+      <div class="glow" id="glow"></div>
+      <div class="wrap">
+        <h1>Hi, I'm Kristina</h1>
+
+        <!-- Each button is a word visitors can tap.
+             TO CHANGE A FACT: edit the words inside data-answer="..."
+             data-colour is the colour the glow turns. -->
+        <p class="ask">
+          Ask me about
+          <button data-colour="#ff8fd0" data-answer="Your favourite song goes here.">music</button>,
+          <button data-colour="#7fb2ff" data-answer="A book, show or comic you love goes here.">books</button>,
+          <button data-colour="#ffa3c4" data-answer="Your go-to snack or drink goes here.">snacks</button>,
+          <button data-colour="#a77bff" data-answer="What you do for fun goes here.">weekends</button>,
+          <button data-colour="#6fc3ff" data-answer="A place you love goes here.">places</button>
+          or <button data-colour="#e58cff" data-answer="I'm building it one step at a time.">this website</button>.
+        </p>
+
+        <p class="answer" id="answer" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- PART 2: ABOUT ME -->
+    <section class="about">
+      <div class="wrap">
+        <!-- TO ADD YOUR PHOTO: swap this <div> for <img class="photo" src="me.jpg" alt="Me"> -->
+        <div class="photo">Your photo goes here</div>
+        <div>
+          <h2>A little more about me</h2>
+          <p>Your introduction goes here. Two or three sentences is plenty: where you're from, what you do, and what you're curious about right now.</p>
+          <p>Then something small and specific, like the best thing you ate this week or an opinion you'll always defend.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PART 3: SAY HI -->
+  <footer>
+    <div class="wrap">
+      <h2>Come say hi</h2>
+      <p>Your email or social links go here.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
