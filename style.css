@@ -1,0 +1,115 @@
+@import url("https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;500;700&display=swap");
+
+/* YOUR COLOURS: change one here and it changes everywhere */
+:root {
+  --blue: #b4c0ff;
+  --pink: #ffc4ea;
+  --purple: #5a3cc9;
+  --ink: #2b1a6b;    /* text */
+  --white: #ffffff;
+}
+
+/* THE BASICS */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color-scheme: light;
+  background: var(--blue);
+  color: var(--ink);
+  font: 400 18px/1.6 "Shantell Sans", "Trebuchet MS", sans-serif;
+}
+.wrap { position: relative; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+h1, h2 { margin: 0; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 9vw, 104px); }
+h2 { font-size: clamp(32px, 4.5vw, 48px); }
+
+/* PART 1: HELLO */
+.hello {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 88vh;
+  min-height: 88svh;
+  padding: 64px 0;
+  background: linear-gradient(160deg, var(--blue) 20%, #d0baff 60%, var(--pink));
+}
+.hello .wrap { width: 100%; }
+
+/* the soft light that follows your pointer (script.js moves it) */
+.glow {
+  position: absolute;
+  left: -450px;
+  top: -450px;
+  width: 900px;
+  height: 900px;
+  background-color: #ff8fd0;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+  transition: transform 1s cubic-bezier(.2, .7, .3, 1), background-color .8s;
+  pointer-events: none;
+}
+
+.ask {
+  max-width: 21em;
+  margin: 32px 0 0;
+  font-size: clamp(25px, 3.6vw, 42px);
+  font-weight: 500;
+  line-height: 1.5;
+}
+.ask button {
+  padding: 0 .3em;
+  border: 0;
+  border-radius: .35em;
+  background: #ffffff8c;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color .2s, transform .2s;
+}
+.ask button:hover { background: var(--white); transform: rotate(-2deg); }
+.ask button[aria-pressed="true"] { background: var(--purple); color: var(--white); }
+.ask button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.answer { min-height: 3.2em; margin: 32px 0 0; font-size: clamp(19px, 2.2vw, 24px); }
+.answer.new { animation: arrive .35s; }
+@keyframes arrive { from { opacity: 0; transform: translateX(-12px); } }
+
+/* PART 2: ABOUT ME */
+.about { padding: 96px 0; background: var(--purple); color: var(--white); }
+.about .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 64px;
+  align-items: center;
+}
+.about p { max-width: 34em; margin: 18px 0 0; }
+.photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 28px;
+  background: linear-gradient(200deg, var(--pink), var(--blue));
+  color: var(--ink);
+}
+
+/* PART 3: SAY HI */
+footer { padding: 80px 0; background: var(--pink); }
+footer p { margin: 12px 0 0; }
+footer a { color: var(--purple); font-weight: 700; }
+
+/* ON PHONES: stack the photo above the words */
+@media (max-width: 760px) {
+  .about { padding: 64px 0; }
+  .about .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .photo { max-width: 300px; }
+  .ask { line-height: 1.7; }
+}
+
+/* For visitors who ask their device for less movement */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
